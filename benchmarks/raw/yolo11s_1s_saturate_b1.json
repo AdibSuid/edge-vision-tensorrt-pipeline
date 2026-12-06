@@ -1,0 +1,65 @@
+{
+  "cfg": {
+    "label": "YOLO11s PyTorch FP32",
+    "model": "models/yolo11s.pt",
+    "streams": 1,
+    "mode": "saturate",
+    "batch": 1,
+    "duration": 300.0,
+    "warmup": 15.0,
+    "imgsz": 640,
+    "conf": 0.25,
+    "config": "config/streams.yaml"
+  },
+  "elapsed_s": 300.02,
+  "inferences": 10528,
+  "frames_processed": 10528,
+  "unique_frames": 8880,
+  "total_fps": 35.1,
+  "per_stream_fps": {
+    "cam1": 35.1
+  },
+  "unique_fps": 29.6,
+  "inference_ms_mean": 22.45,
+  "inference_ms_p50": 22.37,
+  "inference_ms_p99": 24.99,
+  "pipeline_ms_mean": 28.45,
+  "frame_latency_ms_mean": 45.2,
+  "frame_latency_ms_p99": 67.4,
+  "dets_per_frame": 1.19,
+  "peak_rss_mb": 1353.5,
+  "tegra": {
+    "gpu_util_avg": 75.77,
+    "power_w_avg": 17.56,
+    "power_w_peak": 17.98,
+    "cpu_util_avg": 28.4,
+    "sys_ram_peak_mb": 4814.0,
+    "tegrastats_samples": 593,
+    "cuda_peak_alloc_mb": 110.3
+  },
+  "reader": {
+    "cam1": {
+      "frames_received": 9460,
+      "frames_dropped": 169,
+      "reconnect_count": 0
+    }
+  },
+  "env": {
+    "hostname_arch": "aarch64",
+    "python": "3.10.12",
+    "l4t": [
+      "# R36 (release)",
+      " REVISION: 4.7"
+    ],
+    "power_mode": "MAXN_SUPER",
+    "gpu_freq_mhz": {
+      "cur": 1020,
+      "min": 1020,
+      "max": 1020
+    },
+    "clocks_locked": true,
+    "tensorrt": "10.7.0",
+    "torch": "2.5.0a0+872d972e41.nv24.08",
+    "ultralytics": "8.4.7"
+  }
+}

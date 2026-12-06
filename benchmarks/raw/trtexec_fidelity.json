@@ -1,0 +1,100 @@
+{
+  "trtexec": [
+    {
+      "engine": "yolo11s_fp32.engine",
+      "precision": "FP32",
+      "batch": 1,
+      "gpu_ms_mean": 13.5405,
+      "gpu_ms_median": 13.292,
+      "gpu_ms_p99": 15.7393,
+      "qps": 73.8461,
+      "images_per_s": 73.8
+    },
+    {
+      "engine": "yolo11s_fp16.engine",
+      "precision": "FP16",
+      "batch": 1,
+      "gpu_ms_mean": 6.53863,
+      "gpu_ms_median": 6.44531,
+      "gpu_ms_p99": 8.08203,
+      "qps": 152.91,
+      "images_per_s": 152.9
+    },
+    {
+      "engine": "yolo11s_int8.engine",
+      "precision": "INT8",
+      "batch": 1,
+      "gpu_ms_mean": 4.5478,
+      "gpu_ms_median": 4.48828,
+      "gpu_ms_p99": 5.73438,
+      "qps": 219.829,
+      "images_per_s": 219.8
+    },
+    {
+      "engine": "yolo11s_int8_entropy.engine",
+      "precision": "INT8",
+      "batch": 1,
+      "gpu_ms_mean": 4.64576,
+      "gpu_ms_median": 4.58398,
+      "gpu_ms_p99": 5.8457,
+      "qps": 215.196,
+      "images_per_s": 215.2
+    },
+    {
+      "engine": "yolo11s_int8_b4.engine",
+      "precision": "INT8",
+      "batch": 4,
+      "gpu_ms_mean": 13.3526,
+      "gpu_ms_median": 13.1124,
+      "gpu_ms_p99": 15.6616,
+      "qps": 74.8857,
+      "images_per_s": 299.5
+    }
+  ],
+  "fidelity": [
+    {
+      "model": "yolo11s_fp32.engine",
+      "precision_vs_ref": 1.0,
+      "recall_vs_ref": 0.995,
+      "f1_vs_ref": 0.998,
+      "person_recall_vs_ref": 1.0,
+      "mean_abs_conf_delta": 0.0004,
+      "dets": 215,
+      "ref_dets": 216,
+      "frames": 127
+    },
+    {
+      "model": "yolo11s_fp16.engine",
+      "precision_vs_ref": 1.0,
+      "recall_vs_ref": 0.991,
+      "f1_vs_ref": 0.995,
+      "person_recall_vs_ref": 1.0,
+      "mean_abs_conf_delta": 0.0014,
+      "dets": 214,
+      "ref_dets": 216,
+      "frames": 127
+    },
+    {
+      "model": "yolo11s_int8.engine",
+      "precision_vs_ref": 0.79,
+      "recall_vs_ref": 0.907,
+      "f1_vs_ref": 0.845,
+      "person_recall_vs_ref": 0.984,
+      "mean_abs_conf_delta": 0.0469,
+      "dets": 248,
+      "ref_dets": 216,
+      "frames": 127
+    },
+    {
+      "model": "yolo11s_int8_entropy.engine",
+      "precision_vs_ref": 0.658,
+      "recall_vs_ref": 0.676,
+      "f1_vs_ref": 0.667,
+      "person_recall_vs_ref": 0.889,
+      "mean_abs_conf_delta": 0.1604,
+      "dets": 222,
+      "ref_dets": 216,
+      "frames": 127
+    }
+  ]
+}

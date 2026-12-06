@@ -1,0 +1,83 @@
+{
+  "cfg": {
+    "label": "YOLO11s TensorRT INT8",
+    "model": "models/yolo11s_int8.engine",
+    "streams": 4,
+    "mode": "saturate",
+    "batch": 1,
+    "duration": 300.0,
+    "warmup": 15.0,
+    "imgsz": 640,
+    "conf": 0.25,
+    "config": "config/streams.yaml"
+  },
+  "elapsed_s": 300.0,
+  "inferences": 25639,
+  "frames_processed": 25639,
+  "unique_frames": 25346,
+  "total_fps": 85.5,
+  "per_stream_fps": {
+    "cam1": 21.4,
+    "cam2": 21.4,
+    "cam3": 21.4,
+    "cam4": 21.4
+  },
+  "unique_fps": 84.5,
+  "inference_ms_mean": 4.96,
+  "inference_ms_p50": 4.85,
+  "inference_ms_p99": 6.35,
+  "pipeline_ms_mean": 11.65,
+  "frame_latency_ms_mean": 29.2,
+  "frame_latency_ms_p99": 60.4,
+  "dets_per_frame": 2.09,
+  "peak_rss_mb": 1422.1,
+  "tegra": {
+    "gpu_util_avg": 43.93,
+    "power_w_avg": 13.9,
+    "power_w_peak": 14.2,
+    "cpu_util_avg": 43.87,
+    "sys_ram_peak_mb": 4906.0,
+    "tegrastats_samples": 592,
+    "cuda_peak_alloc_mb": 13.2
+  },
+  "reader": {
+    "cam1": {
+      "frames_received": 9476,
+      "frames_dropped": 2852,
+      "reconnect_count": 0
+    },
+    "cam2": {
+      "frames_received": 9455,
+      "frames_dropped": 2818,
+      "reconnect_count": 0
+    },
+    "cam3": {
+      "frames_received": 9476,
+      "frames_dropped": 2812,
+      "reconnect_count": 0
+    },
+    "cam4": {
+      "frames_received": 9458,
+      "frames_dropped": 2802,
+      "reconnect_count": 0
+    }
+  },
+  "env": {
+    "hostname_arch": "aarch64",
+    "python": "3.10.12",
+    "l4t": [
+      "# R36 (release)",
+      " REVISION: 4.7"
+    ],
+    "power_mode": "MAXN_SUPER",
+    "gpu_freq_mhz": {
+      "cur": 1020,
+      "min": 1020,
+      "max": 1020
+    },
+    "clocks_locked": true,
+    "tensorrt": "10.7.0",
+    "torch": "2.5.0a0+872d972e41.nv24.08",
+    "ultralytics": "8.4.7"
+  }
+}
