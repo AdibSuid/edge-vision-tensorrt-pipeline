@@ -1,0 +1,89 @@
+# Stream, zone and alert configuration.
+#
+# - `${VAR}` placeholders are expanded from the environment at load time (keep
+#   camera credentials out of Git: put them in .env / your shell profile).
+#   A stream whose URL still contains an unresolved ${VAR} is skipped with an
+#   error log instead of crashing the other streams.
+# - Zone polygons use NORMALISED [x, y] coordinates (0.0-1.0, origin top-left),
+#   so they stay valid regardless of camera resolution or `output_size`.
+#   The polygons below are placeholders - redraw them once the real clips are in.
+
+defaults:
+  latency_ms: 100              # rtspsrc jitterbuffer; low but tolerant of LAN jitter
+  stall_timeout_s: 3.0         # no new frame for this long => tear down & reconnect
+  connect_timeout_s: 6.0       # max wait for the FIRST frame of a (re)connect attempt
+  reconnect_backoff_s: 1.0     # initial wait before reconnecting
+  reconnect_backoff_max_s: 4.0 # backoff grows x1.5 per consecutive failure, capped here
+  output_size: [1280, 720]     # hardware (VIC) resize in nvvidconv; null = native res
+  alert_cooldown_s: 30.0       # min seconds between alerts for the same tracker_id+zone
+
+streams:
+  - cam_id: cam1
+    enabled: true
+    source: rtsp
+    url: rtsp://localhost:8554/cam1
+    codec: auto                # auto | h264 | h265 (auto picks depayloader from SDP)
+    zones:
+      - name: forklift_lane_a
+        classes: [person]
+        polygon: [[0.10, 0.55], [0.45, 0.55], [0.50, 0.98], [0.05, 0.98]]
+
+  - cam_id: cam2
+    enabled: true
+    source: rtsp
+    url: rtsp://localhost:8554/cam2
+    codec: auto
+    zones:
+      - name: racking_aisle_b
+        classes: [person]
+        polygon: [[0.40, 0.40], [0.70, 0.40], [0.80, 0.95], [0.35, 0.95]]
+
+  - cam_id: cam3
+    enabled: true
+    source: rtsp
+    url: rtsp://localhost:8554/cam3
+    codec: auto
+    zones:
+      - name: loading_dock_edge
+        classes: [person]
+        polygon: [[0.00, 0.70], [1.00, 0.70], [1.00, 1.00], [0.00, 1.00]]
+
+  - cam_id: cam4
+    enabled: true
+    source: rtsp
+    url: rtsp://localhost:8554/cam4
+    codec: auto
+    zones:
+      - name: forklift_path
+        classes: [person]
+        polygon: [[0.25, 0.35], [0.75, 0.35], [0.85, 0.95], [0.15, 0.95]]
+
+  # Live TP-Link Tapo camera (disabled until the physical camera is set up;
+  # run it on its own with:  python3 -m src.gst_reader --streams tapo).
+  # Credentials = the *Camera Account* set in the Tapo app
+  #   (Camera Settings > Advanced Settings > Camera Account), NOT your TP-Link cloud login.
+  # /stream1 = main stream (1080p/2K), /stream2 = sub stream (360p/720p, lighter).
+  # URL-encode special characters in the password (e.g. @ -> %40).
+  #   export TAPO_USER=... TAPO_PASS=... TAPO_IP=192.168.x.x
+  - cam_id: tapo
+    enabled: false
+    source: rtsp
+    url: rtsp://${TAPO_USER}:${TAPO_PASS}@${TAPO_IP}:554/stream1
+    codec: auto
+    latency_ms: 200            # real Wi-Fi camera: a bit more jitter headroom
+    zones:
+      - name: restricted_door
+        classes: [person]
+        polygon: [[0.60, 0.30], [0.95, 0.30], [0.95, 0.95], [0.60, 0.95]]
+
+  # USB V4L2 webcam alternative for the live slot (enable instead of / alongside tapo).
+  # usb_format: mjpeg -> hardware JPEG decode via nvv4l2decoder mjpeg=1
+  # usb_format: raw   -> YUY2 straight into nvvidconv (VIC colour conversion)
+  - cam_id: usb0
+    enabled: false
+    source: usb
+    device: /dev/video0
+    usb_format: mjpeg
+    capture_size: [1280, 720]
+    capture_fps: 30
+    zones: []

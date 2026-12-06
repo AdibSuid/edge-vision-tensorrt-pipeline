@@ -1,0 +1,13 @@
+# MQTT: this host already runs the system `mosquitto` service on localhost:1883,
+# which the pipeline and API use directly (no broker container, no port clash).
+services:
+  mediamtx:
+    # NOTE: the plain `latest` tag ships without ffmpeg, so runOnInit would fail.
+    # The `-ffmpeg` variant bundles it (multi-arch, includes linux/arm64).
+    image: bluenviron/mediamtx:latest-ffmpeg
+    container_name: mediamtx
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+      - ./videos:/videos:ro
