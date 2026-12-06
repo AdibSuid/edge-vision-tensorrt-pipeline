@@ -4,51 +4,51 @@
       "engine": "yolo11s_fp32.engine",
       "precision": "FP32",
       "batch": 1,
-      "gpu_ms_mean": 13.5405,
-      "gpu_ms_median": 13.292,
-      "gpu_ms_p99": 15.7393,
-      "qps": 73.8461,
-      "images_per_s": 73.8
+      "gpu_ms_mean": 13.0863,
+      "gpu_ms_median": 12.959,
+      "gpu_ms_p99": 15.2217,
+      "qps": 76.4091,
+      "images_per_s": 76.4
     },
     {
       "engine": "yolo11s_fp16.engine",
       "precision": "FP16",
       "batch": 1,
-      "gpu_ms_mean": 6.53863,
-      "gpu_ms_median": 6.44531,
-      "gpu_ms_p99": 8.08203,
-      "qps": 152.91,
-      "images_per_s": 152.9
+      "gpu_ms_mean": 6.65857,
+      "gpu_ms_median": 6.56689,
+      "gpu_ms_p99": 8.20312,
+      "qps": 150.156,
+      "images_per_s": 150.2
     },
     {
       "engine": "yolo11s_int8.engine",
       "precision": "INT8",
       "batch": 1,
-      "gpu_ms_mean": 4.5478,
-      "gpu_ms_median": 4.48828,
-      "gpu_ms_p99": 5.73438,
-      "qps": 219.829,
-      "images_per_s": 219.8
+      "gpu_ms_mean": 4.60503,
+      "gpu_ms_median": 4.54492,
+      "gpu_ms_p99": 5.78516,
+      "qps": 217.098,
+      "images_per_s": 217.1
     },
     {
       "engine": "yolo11s_int8_entropy.engine",
       "precision": "INT8",
       "batch": 1,
-      "gpu_ms_mean": 4.64576,
-      "gpu_ms_median": 4.58398,
-      "gpu_ms_p99": 5.8457,
-      "qps": 215.196,
-      "images_per_s": 215.2
+      "gpu_ms_mean": 4.6561,
+      "gpu_ms_median": 4.59399,
+      "gpu_ms_p99": 5.84766,
+      "qps": 214.718,
+      "images_per_s": 214.7
     },
     {
       "engine": "yolo11s_int8_b4.engine",
       "precision": "INT8",
       "batch": 4,
-      "gpu_ms_mean": 13.3526,
-      "gpu_ms_median": 13.1124,
-      "gpu_ms_p99": 15.6616,
-      "qps": 74.8857,
-      "images_per_s": 299.5
+      "gpu_ms_mean": 13.2667,
+      "gpu_ms_median": 13.0278,
+      "gpu_ms_p99": 15.3145,
+      "qps": 75.3702,
+      "images_per_s": 301.5
     }
   ],
   "fidelity": [
@@ -76,23 +76,23 @@
     },
     {
       "model": "yolo11s_int8.engine",
-      "precision_vs_ref": 0.79,
+      "precision_vs_ref": 0.797,
       "recall_vs_ref": 0.907,
-      "f1_vs_ref": 0.845,
-      "person_recall_vs_ref": 0.984,
-      "mean_abs_conf_delta": 0.0469,
-      "dets": 248,
+      "f1_vs_ref": 0.848,
+      "person_recall_vs_ref": 0.992,
+      "mean_abs_conf_delta": 0.0444,
+      "dets": 246,
       "ref_dets": 216,
       "frames": 127
     },
     {
       "model": "yolo11s_int8_entropy.engine",
-      "precision_vs_ref": 0.658,
-      "recall_vs_ref": 0.676,
-      "f1_vs_ref": 0.667,
-      "person_recall_vs_ref": 0.889,
-      "mean_abs_conf_delta": 0.1604,
-      "dets": 222,
+      "precision_vs_ref": 0.65,
+      "recall_vs_ref": 0.671,
+      "f1_vs_ref": 0.661,
+      "person_recall_vs_ref": 0.881,
+      "mean_abs_conf_delta": 0.1602,
+      "dets": 223,
       "ref_dets": 216,
       "frames": 127
     }

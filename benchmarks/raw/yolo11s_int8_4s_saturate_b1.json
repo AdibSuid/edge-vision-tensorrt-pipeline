@@ -11,54 +11,54 @@
     "conf": 0.25,
     "config": "config/streams.yaml"
   },
-  "elapsed_s": 300.0,
-  "inferences": 25639,
-  "frames_processed": 25639,
-  "unique_frames": 25346,
-  "total_fps": 85.5,
+  "elapsed_s": 300.01,
+  "inferences": 25752,
+  "frames_processed": 25752,
+  "unique_frames": 25405,
+  "total_fps": 85.8,
   "per_stream_fps": {
-    "cam1": 21.4,
-    "cam2": 21.4,
-    "cam3": 21.4,
-    "cam4": 21.4
+    "cam1": 21.5,
+    "cam2": 21.5,
+    "cam3": 21.5,
+    "cam4": 21.5
   },
-  "unique_fps": 84.5,
-  "inference_ms_mean": 4.96,
-  "inference_ms_p50": 4.85,
-  "inference_ms_p99": 6.35,
-  "pipeline_ms_mean": 11.65,
-  "frame_latency_ms_mean": 29.2,
-  "frame_latency_ms_p99": 60.4,
+  "unique_fps": 84.7,
+  "inference_ms_mean": 4.98,
+  "inference_ms_p50": 4.86,
+  "inference_ms_p99": 6.41,
+  "pipeline_ms_mean": 11.6,
+  "frame_latency_ms_mean": 29.5,
+  "frame_latency_ms_p99": 65.3,
   "dets_per_frame": 2.09,
-  "peak_rss_mb": 1422.1,
+  "peak_rss_mb": 1360.4,
   "tegra": {
-    "gpu_util_avg": 43.93,
-    "power_w_avg": 13.9,
-    "power_w_peak": 14.2,
-    "cpu_util_avg": 43.87,
-    "sys_ram_peak_mb": 4906.0,
-    "tegrastats_samples": 592,
+    "gpu_util_avg": 43.42,
+    "power_w_avg": 13.86,
+    "power_w_peak": 14.32,
+    "cpu_util_avg": 41.69,
+    "sys_ram_peak_mb": 4969.0,
+    "tegrastats_samples": 593,
     "cuda_peak_alloc_mb": 13.2
   },
   "reader": {
     "cam1": {
-      "frames_received": 9476,
-      "frames_dropped": 2852,
+      "frames_received": 9472,
+      "frames_dropped": 2749,
       "reconnect_count": 0
     },
     "cam2": {
-      "frames_received": 9455,
-      "frames_dropped": 2818,
+      "frames_received": 9456,
+      "frames_dropped": 2853,
       "reconnect_count": 0
     },
     "cam3": {
-      "frames_received": 9476,
-      "frames_dropped": 2812,
+      "frames_received": 9472,
+      "frames_dropped": 2793,
       "reconnect_count": 0
     },
     "cam4": {
-      "frames_received": 9458,
-      "frames_dropped": 2802,
+      "frames_received": 9480,
+      "frames_dropped": 2849,
       "reconnect_count": 0
     }
   },

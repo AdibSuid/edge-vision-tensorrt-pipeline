@@ -2,6 +2,8 @@
 # torch/torchvision (NVIDIA Jetson wheels), TensorRT (JetPack), GStreamer +
 # PyGObject (apt) must come from JetPack - never `pip install torch` from PyPI.
 #   pip3 install --user -r requirements.txt
+# Install NVIDIA's JetPack torch/torchvision wheels FIRST: if torch is missing, pip would
+# resolve ultralytics' torch dependency to a CPU-only PyPI wheel.
 ultralytics==8.4.7          # ONNX export + AutoBackend; run with YOLO_AUTOINSTALL=False
 numpy<2                     # JetPack torch 2.5 wheel is built against NumPy 1.x
 onnx>=1.12,<2

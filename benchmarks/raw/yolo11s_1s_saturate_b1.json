@@ -12,35 +12,35 @@
     "config": "config/streams.yaml"
   },
   "elapsed_s": 300.02,
-  "inferences": 10528,
-  "frames_processed": 10528,
-  "unique_frames": 8880,
-  "total_fps": 35.1,
+  "inferences": 10404,
+  "frames_processed": 10404,
+  "unique_frames": 8864,
+  "total_fps": 34.7,
   "per_stream_fps": {
-    "cam1": 35.1
+    "cam1": 34.7
   },
-  "unique_fps": 29.6,
-  "inference_ms_mean": 22.45,
-  "inference_ms_p50": 22.37,
-  "inference_ms_p99": 24.99,
-  "pipeline_ms_mean": 28.45,
-  "frame_latency_ms_mean": 45.2,
-  "frame_latency_ms_p99": 67.4,
+  "unique_fps": 29.5,
+  "inference_ms_mean": 22.75,
+  "inference_ms_p50": 22.7,
+  "inference_ms_p99": 25.11,
+  "pipeline_ms_mean": 28.79,
+  "frame_latency_ms_mean": 45.4,
+  "frame_latency_ms_p99": 68.2,
   "dets_per_frame": 1.19,
-  "peak_rss_mb": 1353.5,
+  "peak_rss_mb": 1349.2,
   "tegra": {
-    "gpu_util_avg": 75.77,
-    "power_w_avg": 17.56,
-    "power_w_peak": 17.98,
-    "cpu_util_avg": 28.4,
-    "sys_ram_peak_mb": 4814.0,
+    "gpu_util_avg": 75.23,
+    "power_w_avg": 17.61,
+    "power_w_peak": 18.29,
+    "cpu_util_avg": 28.06,
+    "sys_ram_peak_mb": 5043.0,
     "tegrastats_samples": 593,
     "cuda_peak_alloc_mb": 110.3
   },
   "reader": {
     "cam1": {
-      "frames_received": 9460,
-      "frames_dropped": 169,
+      "frames_received": 9459,
+      "frames_dropped": 184,
       "reconnect_count": 0
     }
   },
