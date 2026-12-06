@@ -11,3 +11,19 @@ services:
     volumes:
       - ./mediamtx.yml:/mediamtx.yml:ro
       - ./videos:/videos:ro
+
+  api:
+    # FastAPI + SQLite telemetry receiver (subscribes to the host broker).
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: edge-vision-api
+    network_mode: host
+    restart: unless-stopped
+    user: "${UID:-1000}:${GID:-1000}"   # keep data/telemetry.db owned by the host user
+    environment:
+      MQTT_HOST: localhost
+      MQTT_PORT: "1883"
+      TELEMETRY_DB: /app/data/telemetry.db
+    volumes:
+      - ./data:/app/data

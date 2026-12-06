@@ -153,15 +153,15 @@ class RssSampler(threading.Thread):
         super().__init__(name="rss", daemon=True)
         self.period_s = period_s
         self.peak_mb = 0.0
-        self._stop = threading.Event()
+        self._halt = threading.Event()
         self._proc = psutil.Process()
 
     def run(self) -> None:
-        while not self._stop.wait(self.period_s):
+        while not self._halt.wait(self.period_s):
             self.peak_mb = max(self.peak_mb, self._proc.memory_info().rss / 2**20)
 
     def stop(self) -> float:
-        self._stop.set()
+        self._halt.set()
         self.peak_mb = max(self.peak_mb, self._proc.memory_info().rss / 2**20)
         return self.peak_mb
 

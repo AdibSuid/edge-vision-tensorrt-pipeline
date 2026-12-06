@@ -6,7 +6,10 @@
 #   error log instead of crashing the other streams.
 # - Zone polygons use NORMALISED [x, y] coordinates (0.0-1.0, origin top-left),
 #   so they stay valid regardless of camera resolution or `output_size`.
-#   The polygons below are placeholders - redraw them once the real clips are in.
+#   Polygons were placed from person trajectories measured on the sample clips.
+# - A zone alert fires once when a tracker_id's bottom-centre anchor ENTERS a
+#   zone (confirmed for `enter_frames`), then not again for that tracker+zone
+#   until it has left (`exit_frames`) AND `alert_cooldown_s` has elapsed.
 
 defaults:
   latency_ms: 100              # rtspsrc jitterbuffer; low but tolerant of LAN jitter
@@ -17,6 +20,28 @@ defaults:
   output_size: [1280, 720]     # hardware (VIC) resize in nvvidconv; null = native res
   alert_cooldown_s: 30.0       # min seconds between alerts for the same tracker_id+zone
 
+pipeline:
+  model: models/yolo11s_int8_b4.engine   # static batch 4 = one frame per stream per call
+  imgsz: 640
+  conf: 0.35
+  # COCO has no forklift class: forklifts are detected as truck/car in these views.
+  detect_classes: [person, car, truck]
+  gather_timeout_s: 0.04       # max wait to fill a batch with fresh frames from all streams
+  tracker:                     # supervision ByteTrack, one instance per stream
+    track_activation_threshold: 0.35
+    lost_track_buffer: 30      # frames a lost track is kept for re-identification
+    minimum_matching_threshold: 0.8
+    frame_rate: 30
+  zones:
+    enter_frames: 2            # consecutive frames inside before an entry counts
+    exit_frames: 5             # consecutive frames outside before a track counts as left
+
+mqtt:
+  host: localhost              # host systemd mosquitto
+  port: 1883
+  topic_prefix: vision         # vision/alerts/{cam_id}, vision/health, vision/status
+  health_interval_s: 5.0
+
 streams:
   - cam_id: cam1
     enabled: true
@@ -26,7 +51,7 @@ streams:
     zones:
       - name: forklift_lane_a
         classes: [person]
-        polygon: [[0.10, 0.55], [0.45, 0.55], [0.50, 0.98], [0.05, 0.98]]
+        polygon: [[0.24, 0.48], [0.46, 0.52], [0.92, 1.00], [0.02, 1.00]]   # aisle floor between the yellow lines
 
   - cam_id: cam2
     enabled: true
@@ -34,9 +59,9 @@ streams:
     url: rtsp://localhost:8554/cam2
     codec: auto
     zones:
-      - name: racking_aisle_b
+      - name: forklift_path_b
         classes: [person]
-        polygon: [[0.40, 0.40], [0.70, 0.40], [0.80, 0.95], [0.35, 0.95]]
+        polygon: [[0.10, 0.75], [0.75, 0.75], [0.75, 1.00], [0.10, 1.00]]   # floor strip in front of the forklift
 
   - cam_id: cam3
     enabled: true
@@ -44,9 +69,9 @@ streams:
     url: rtsp://localhost:8554/cam3
     codec: auto
     zones:
-      - name: loading_dock_edge
+      - name: loading_dock_aisle
         classes: [person]
-        polygon: [[0.00, 0.70], [1.00, 0.70], [1.00, 1.00], [0.00, 1.00]]
+        polygon: [[0.42, 0.52], [0.60, 0.52], [0.62, 0.75], [0.40, 0.75]]   # gap between racking and forklift
 
   - cam_id: cam4
     enabled: true
@@ -56,7 +81,7 @@ streams:
     zones:
       - name: forklift_path
         classes: [person]
-        polygon: [[0.25, 0.35], [0.75, 0.35], [0.85, 0.95], [0.15, 0.95]]
+        polygon: [[0.20, 0.65], [0.55, 0.65], [0.55, 1.00], [0.20, 1.00]]   # worker walks into it mid-clip
 
   # Live TP-Link Tapo camera (disabled until the physical camera is set up;
   # run it on its own with:  python3 -m src.gst_reader --streams tapo).

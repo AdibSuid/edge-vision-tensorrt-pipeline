@@ -1,0 +1,5 @@
+# FastAPI telemetry receiver (container or host). No GPU dependencies.
+fastapi==0.162.5
+uvicorn==0.54.0
+paho-mqtt==2.2.0
+pydantic==2.12.5

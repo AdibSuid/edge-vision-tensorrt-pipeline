@@ -3,7 +3,8 @@
 Multi-stream edge AI video analytics on a **Jetson Orin Nano Super** (JetPack 6.2):
 NVDEC hardware decoding → TensorRT YOLO → ByteTrack → zone alerts → MQTT → FastAPI/SQLite.
 
-> Status: **Milestones 1-2** complete (hardware-decoded ingest; TensorRT FP16/INT8 export + benchmarks).
+> Status: **Milestones 1-3** complete (hardware-decoded ingest; TensorRT FP16/INT8 export + benchmarks;
+> ByteTrack zone alerts, MQTT telemetry, FastAPI + SQLite).
 > Full docs, benchmarks and demo GIF land in Milestone 4.
 
 ## Milestone 1 quickstart
@@ -107,6 +108,53 @@ Key findings:
 * `YOLO_AUTOINSTALL=False` is forced: Ultralytics would otherwise try to pip-install
   `onnxruntime-gpu` over JetPack's stack during ONNX export.
 
+## Milestone 3: tracking, zone alerts, MQTT, API
+
+```bash
+docker compose up -d                       # MediaMTX + telemetry API (port 8000)
+python3 -m src.pipeline                    # 4 streams -> alerts + health on MQTT
+python3 -m src.pipeline --save-demo out/demo.mp4 --duration 60   # annotated 2x2 grid
+python3 -m src.pipeline --display          # live window (needs $DISPLAY)
+mosquitto_sub -t 'vision/#' -v             # watch the telemetry
+curl localhost:8000/health
+curl 'localhost:8000/alerts?limit=50'      # also: cam_id, zone_name, since; /alerts/summary
+python3 -m pytest tests/test_tracker_zones.py
+```
+
+| Topic | QoS / retain | Payload |
+|---|---|---|
+| `vision/alerts/{cam_id}` | 1 / no | `event_id, timestamp, cam_id, zone_name, tracker_id, class_name, confidence` |
+| `vision/health` | 0 / yes, every 5 s | `total_fps, inference_p99_ms, active_streams, reconnect_count, rss_memory_mb` + per-stream status, zone occupancy |
+| `vision/status` | 1 / yes (+ Last Will) | `online` / `offline` |
+
+Measured (MAXN_SUPER, 4 RTSP streams, batch-4 INT8 engine, MQTT on): **111-118 FPS total
+(~29 FPS per 30 FPS camera)**, batch inference p99 ~16.5 ms, RSS ~1.5 GB steady, and
+unchanged with `--save-demo` recording. A `docker restart mediamtx` mid-run costs one
+5 s health window (72 FPS) and every stream is back with `reconnect_count = 1`.
+
+Design notes:
+
+* **Alert deduplication** (`src/tracker_zones.py`): per `(tracker_id, zone)` state machine on the
+  box's bottom-centre anchor. Entry needs `enter_frames` consecutive frames inside; leaving needs
+  `exit_frames` outside (hysteresis against box jitter on the edge); re-entry by the same track
+  within `alert_cooldown_s` is suppressed; state for lost tracks is purged after a TTL. 15 unit tests.
+* **GPU-resident detection** (`src/detector.py`): `YOLO.predict` spent 9.1 ms (CPU letterbox) +
+  8.7 ms (NMS, `Results` objects) around a 13.5 ms batch-4 inference. GPU letterbox + vectorised
+  `batched_nms` over only the configured classes brings a 4-frame call from 31.8 ms to 20.9 ms
+  with identical detections (87/87 matched at IoU >= 0.9). Pipeline: 86 -> 114 FPS.
+* **Batching**: the newest frame of each stream is gathered (max wait 40 ms from the first fresh
+  frame) into one static batch-4 call; empty slots are padded, so a dead camera never stalls others.
+* **Rendering off the hot path**: drawing and the CPU mp4 encode (Orin Nano has no NVENC) run in
+  their own thread; recording a demo used to halve throughput (57 FPS), now it costs nothing measurable.
+* **At-least-once delivery, exactly-once storage**: alerts are QoS 1 and the API inserts with
+  `INSERT OR IGNORE` on `event_id`; `/health` staleness uses the snapshot's own timestamp, so a
+  retained message from a dead pipeline still reads `stale: true`.
+* **supervision is pinned to 0.30.9**: `sv.ByteTrack` was removed in 0.31 (moved to Roboflow's
+  `trackers` package).
+* **Looping footage re-alerts once per loop** on cam2-cam4: when an MP4 loops, people jump back to
+  their start positions and ByteTrack assigns new IDs, which are new entries. Live cameras don't
+  teleport people; cam1's stationary worker keeps tracker #1 across loops and alerts exactly once.
+
 ## Sample footage
 
 `scripts/download_samples.sh` streams single camera views out of the
@@ -129,3 +177,4 @@ behaves like a fixed CCTV camera (stable zone polygons). Clips are not committed
 |---|---|---|
 | MediaMTX RTSP | 8554 | `rtsp://<jetson>:8554/cam{1..4}` |
 | Mosquitto MQTT | 1883 | host systemd `mosquitto` service (not containerised) |
+| Telemetry API | 8000 | `docker compose up -d api` (FastAPI + SQLite in `data/telemetry.db`) |

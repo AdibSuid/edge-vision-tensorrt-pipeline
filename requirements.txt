@@ -1,0 +1,14 @@
+# Host (Jetson) Python dependencies NOT provided by JetPack 6.2.
+# torch/torchvision (NVIDIA Jetson wheels), TensorRT (JetPack), GStreamer +
+# PyGObject (apt) must come from JetPack - never `pip install torch` from PyPI.
+#   pip3 install --user -r requirements.txt
+ultralytics==8.4.7          # ONNX export + AutoBackend; run with YOLO_AUTOINSTALL=False
+numpy<2                     # JetPack torch 2.5 wheel is built against NumPy 1.x
+onnx>=1.12,<2
+onnxslim>=0.1.71
+supervision==0.30.9         # last release that still ships ByteTrack (removed in 0.31)
+paho-mqtt==2.2.0
+psutil>=5.9
+PyYAML>=6.0
+-r requirements-api.txt
+pytest>=7
